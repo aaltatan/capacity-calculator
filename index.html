@@ -164,8 +164,8 @@
           </div>
           <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-2">
             <label for="members-rounding-method" class="input-container">
-              <span class="label">طريقة تقريب أعضاء الهيئة التدريسية:</span>
-              <select id="members-rounding-method" class="select" x-model="membersRounding">
+              <span class="label">تقريب أعضاء الهيئة التدريسية المطلوبين:</span>
+              <select id="members-rounding-method" class="select" x-model="membersRounding.method">
                 <template x-for="method in roundingMethods" :key="method">
                   <option :selected="method === membersRounding.method" x-text="method"></option>
                 </template>
@@ -183,8 +183,8 @@
               />
             </label>
             <label for="staff-rounding-method" class="input-container">
-              <span class="label">طريقة تقريب الملاك:</span>
-              <select id="staff-rounding-method" class="select" x-model="staffRounding">
+              <span class="label">طريقة تقريب الملاك المطلوبين:</span>
+              <select id="staff-rounding-method" class="select" x-model="staffRounding.method">
                 <template x-for="method in roundingMethods" :key="method">
                   <option :selected="method === staffRounding.method" x-text="method"></option>
                 </template>
@@ -212,11 +212,11 @@
                 min="0"
                 x-model="students"
                 class="input"
-                :aria-invalid="results.students > results.allowedStudents"
+                :aria-invalid="results.students > results.studentsAllowed"
               />
-              <p x-show="results.students > results.allowedStudents" class="text-red-500">
+              <p x-show="results.students > results.studentsAllowed" class="text-red-500">
                 <span>تحذير: عدد الطلاب المسموح به</span>
-                <span x-text="results.allowedStudents"></span>
+                <span x-text="results.studentsAllowed"></span>
                 <span>.</span>
               </p>
             </label>
@@ -254,13 +254,13 @@
               </th>
             </tr>
             <tr>
-              <th class="border text-neutral-500 font-semibold">المحتسبين</th>
-              <th class="border text-neutral-500 font-semibold">المطلوبين</th>
+              <th class="border text-neutral-500 font-semibold">المحتسب</th>
+              <th class="border text-neutral-500 font-semibold">المطلوب</th>
               <th class="border text-neutral-500 font-semibold">الفرق</th>
             </tr>
             <tr>
               <td class="border" x-text="results.members"></td>
-              <td class="border" x-text="results.requiredMembers"></td>
+              <td class="border" x-text="results.membersRequired"></td>
               <td
                 class="border font-bold"
                 :class="results.membersDifference >= 0 ? 'bg-green-300' : 'bg-red-300'"
@@ -270,16 +270,18 @@
           </table>
           <table class="table-auto w-full text-center">
             <tr>
-              <th colspan="3" class="border text-neutral-500 font-semibold">الملاك</th>
+              <th colspan="4" class="border text-neutral-500 font-semibold">الملاك (لا يتضمن الماجستير)</th>
             </tr>
             <tr>
+              <th class="border text-neutral-500 font-semibold">المدخل</th>
               <th class="border text-neutral-500 font-semibold">المحتسب</th>
               <th class="border text-neutral-500 font-semibold">المطلوب</th>
               <th class="border text-neutral-500 font-semibold">الفرق</th>
             </tr>
             <tr>
+              <td class="border" x-text="results.membersTotalInputtedWithoutMasters"></td>
               <td class="border" x-text="results.staff"></td>
-              <td class="border" x-text="results.requiredStaff"></td>
+              <td class="border" x-text="results.staffRequired"></td>
               <td
                 class="border font-bold"
                 :class="results.staffDifference >= 0 ? 'bg-green-300' : 'bg-red-300'"
@@ -298,11 +300,11 @@
             </tr>
             <tr>
               <td class="border" x-text="results.students"></td>
-              <td class="border" x-text="results.allowedStudents"></td>
+              <td class="border" x-text="results.studentsAllowed"></td>
               <td
                 class="border font-bold"
-                :class="results.capacityDifference >= 0 ? 'bg-green-300' : 'bg-red-300'"
-                x-text="results.capacityDifference"
+                :class="results.studentsDifference >= 0 ? 'bg-green-300' : 'bg-red-300'"
+                x-text="results.studentsDifference"
               ></td>
             </tr>
           </table>

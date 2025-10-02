@@ -92,14 +92,15 @@ export interface Results {
   counts: Counts;
 
   members: number;
-  requiredMembers: number;
+  membersRequired: number;
   membersDifference: number;
+  membersTotalInputtedWithoutMasters: number;
 
   students: number;
-  allowedStudents: number;
-  capacityDifference: number;
+  studentsAllowed: number;
+  studentsDifference: number;
 
   staff: number;
-  requiredStaff: number;
+  staffRequired: number;
   staffDifference: number;
 }

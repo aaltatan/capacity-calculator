@@ -145,12 +145,18 @@ export function calculator(): CapacityIn {
       let data = this;
       return {
         counts: this.counts,
+        get membersTotalInputtedWithoutMasters(): number {
+          return (
+            this.counts.fulltime.totalInputted +
+            this.counts.parttime.totalInputted
+          );
+        },
         get members(): number {
           return (
             this.counts.fulltime.total + this.counts.parttime.total + this.counts.masters.total
           );
         },
-        get requiredMembers(): number {
+        get membersRequired(): number {
           return round(
             data.students / data.teacherToStudentRatio,
             data.membersRounding.toNearest,
@@ -158,18 +164,18 @@ export function calculator(): CapacityIn {
           );
         },
         get membersDifference(): number {
-          return this.members - this.requiredMembers;
+          return this.members - this.membersRequired;
         },
         get students(): number {
           return data.students;
         },
-        get allowedStudents(): number {
+        get studentsAllowed(): number {
           return data.teacherToStudentRatio * this.members;
         },
-        get capacityDifference(): number {
-          return this.allowedStudents - data.students;
+        get studentsDifference(): number {
+          return this.studentsAllowed - data.students;
         },
-        get requiredStaff(): number {
+        get staffRequired(): number {
           let total = this.counts.fulltime.totalInputted + this.counts.parttime.totalInputted;
           return round(
             total * data.staffPercentage,
@@ -181,7 +187,7 @@ export function calculator(): CapacityIn {
           return this.counts.fulltime.totalStaff;
         },
         get staffDifference(): number {
-          return this.staff - this.requiredStaff;
+          return this.staff - this.staffRequired;
         },
       };
     },
