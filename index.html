@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الطاقة الإستيعابية</title>
+  </head>
+  <body>
+    <div id="app" x-data="calculator" class="container mx-auto p-4 space-y-8">
+      <h1 class="text-4xl font-medium tracking-tighter text-center">الطاقة الإستيعابية</h1>
+      <div class="grid xl:grid-cols-4 gap-4">
+        <div class="xl:col-span-3">
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-2">
+            <label for="fulltime-specialists-staff" class="input-container">
+              <span class="label">كلي تخصصي ملاك:</span>
+              <input
+                type="number"
+                id="fulltime-specialists-staff"
+                step="1"
+                min="0"
+                x-model="fulltimeIn.specialists.staff"
+                class="input"
+              />
+            </label>
+            <label for="fulltime-specialists-foreign" class="input-container">
+              <span class="label">كلي تخصصي إعارة:</span>
+              <input
+                type="number"
+                id="fulltime-specialists-foreign"
+                step="1"
+                min="0"
+                x-model="fulltimeIn.specialists.foreign"
+                class="input"
+              />
+            </label>
+            <label for="fulltime-supporters-staff" class="input-container">
+              <span class="label">كلي داعم ملاك:</span>
+              <input
+                type="number"
+                id="fulltime-supporters-staff"
+                step="1"
+                min="0"
+                x-model="fulltimeIn.supporters.staff"
+                class="input"
+              />
+            </label>
+            <label for="fulltime-supporters-foreign" class="input-container">
+              <span class="label">كلي داعم إعارة:</span>
+              <input
+                type="number"
+                id="fulltime-supporters-foreign"
+                step="1"
+                min="0"
+                x-model="fulltimeIn.supporters.foreign"
+                class="input"
+              />
+            </label>
+          </div>
+          <div class="grid md:grid-cols-2 gap-2">
+            <label for="parttime-specialists" class="input-container">
+              <span class="label">جزئي تخصصي:</span>
+              <input
+                type="number"
+                id="parttime-specialists"
+                step="1"
+                min="0"
+                x-model="parttimeIn.specialists"
+                class="input"
+                :aria-warning="parttimeIn.specialists > parttime.computedSpecialists"
+              />
+              <p
+                x-show="parttimeIn.specialists > parttime.computedSpecialists"
+                class="text-yellow-700"
+              >
+                <span>تحذير: اجمالي الكلي التخصصي</span>
+                <span x-text="fulltime.computedSpecialists"></span>
+                <span>,</span>
+                <span>أعضاء الهيئة التدريسية التخصصيين الجزئي المحتسبين</span>
+                <span x-text="parttime.computedSpecialists"></span>
+                <span>.</span>
+              </p>
+            </label>
+            <label for="parttime-supporters" class="input-container">
+              <span class="label">الجزئي الداعم:</span>
+              <input
+                type="number"
+                id="parttime-supporters"
+                step="1"
+                min="0"
+                x-model="parttimeIn.supporters"
+                class="input"
+                :aria-warning="parttimeIn.supporters > parttime.computedSupporters"
+              />
+              <p
+                x-show="parttimeIn.supporters > parttime.computedSupporters"
+                class="text-yellow-700"
+              >
+                <span>تحذير: اجمالي الكلي الداعم</span>
+                <span x-text="fulltime.computedSupporters"></span>
+                <span>,</span>
+                <span>أعضاء الهيئة التدريسية الدواعم الجزئي المحتسبين</span>
+                <span x-text="parttime.computedSupporters"></span>
+                <span>.</span>
+              </p>
+            </label>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-2">
+            <label for="masters" class="input-container">
+              <span class="label">الماجستير:</span>
+              <input
+                type="number"
+                id="masters"
+                step="1"
+                min="0"
+                x-model="mastersIn.count"
+                class="input"
+                :aria-warning="mastersIn.count > fulltime.computedSpecialists"
+              />
+              <p x-show="mastersIn.count > fulltime.computedSpecialists" class="text-yellow-700">
+                <span>تحذير: اجمالي الكلي التخصصي</span>
+                <span x-text="fulltime.computedSpecialists"></span>
+                <span>,</span>
+                <span>الماجستير المحتسبين بعد احتساب نسبة الماجستير</span>
+                <span x-text="masters.computed"></span>
+                <span>.</span>
+              </p>
+            </label>
+            <label for="masters-percentage" class="input-container">
+              <span class="label">نسبة احتساب الماجستير:</span>
+              <input
+                type="number"
+                id="masters-percentage"
+                step="0.01"
+                min="0"
+                max="1"
+                x-model="mastersIn.percentage"
+                class="input"
+              />
+            </label>
+            <label for="masters-rounding-method" class="input-container">
+              <span class="label">طريقة التقريب:</span>
+              <select
+                id="masters-rounding-method"
+                class="select"
+                x-model="mastersIn.rounding.method"
+              >
+                <template x-for="method in roundingMethods" :key="method">
+                  <option :selected="method === mastersIn.rounding.method" x-text="method"></option>
+                </template>
+              </select>
+            </label>
+            <label for="masters-rounding-to-nearest" class="input-container">
+              <span class="label">الى أقرب:</span>
+              <input
+                type="number"
+                id="masters-rounding-to-nearest"
+                step="1"
+                min="0"
+                x-model="mastersIn.rounding.toNearest"
+                class="input"
+              />
+            </label>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-2">
+            <label for="members-rounding-method" class="input-container">
+              <span class="label">طريقة تقريب أعضاء الهيئة التدريسية:</span>
+              <select id="members-rounding-method" class="select" x-model="membersRounding">
+                <template x-for="method in roundingMethods" :key="method">
+                  <option :selected="method === membersRounding.method" x-text="method"></option>
+                </template>
+              </select>
+            </label>
+            <label for="members-rounding-to-nearest" class="input-container">
+              <span class="label">الى أقرب:</span>
+              <input
+                type="number"
+                id="members-rounding-to-nearest"
+                step="1"
+                min="0"
+                x-model="membersRounding.toNearest"
+                class="input"
+              />
+            </label>
+            <label for="staff-rounding-method" class="input-container">
+              <span class="label">طريقة تقريب الملاك:</span>
+              <select id="staff-rounding-method" class="select" x-model="staffRounding">
+                <template x-for="method in roundingMethods" :key="method">
+                  <option :selected="method === staffRounding.method" x-text="method"></option>
+                </template>
+              </select>
+            </label>
+            <label for="staff-rounding-to-nearest" class="input-container">
+              <span class="label">الى أقرب:</span>
+              <input
+                type="number"
+                id="staff-rounding-to-nearest"
+                step="1"
+                min="0"
+                x-model="staffRounding.toNearest"
+                class="input"
+              />
+            </label>
+          </div>
+          <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-2">
+            <label for="students" class="input-container">
+              <span class="label">عدد الطلاب:</span>
+              <input
+                type="number"
+                id="students"
+                step="1"
+                min="0"
+                x-model="students"
+                class="input"
+                :aria-invalid="results.students > results.allowedStudents"
+              />
+              <p x-show="results.students > results.allowedStudents" class="text-red-500">
+                <span>تحذير: عدد الطلاب المسموح به</span>
+                <span x-text="results.allowedStudents"></span>
+                <span>.</span>
+              </p>
+            </label>
+            <label for="teacher-to-student-ratio" class="input-container">
+              <span class="label">نسبة طالب الى أستاذ:</span>
+              <input
+                type="number"
+                id="teacher-to-student-ratio"
+                step="1"
+                min="0"
+                x-model="teacherToStudentRatio"
+                class="input"
+              />
+            </label>
+            <label for="staff-percentage" class="input-container">
+              <span class="label">نسبة الملاك المطلوبة:</span>
+              <input
+                type="number"
+                id="staff-percentage"
+                step="0.01"
+                min="0"
+                max="1"
+                x-model="staffPercentage"
+                class="input"
+              />
+            </label>
+          </div>
+        </div>
+        <div class="shadow-md rounded-md p-4 space-y-6">
+          <h2 class="text-center font-semibold text-2xl">النتائج</h2>
+          <table class="table-auto w-full text-center">
+            <tr>
+              <th colspan="3" class="border text-neutral-500 font-semibold">
+                أعضاء الهيئة التدريسية
+              </th>
+            </tr>
+            <tr>
+              <th class="border text-neutral-500 font-semibold">المحتسبين</th>
+              <th class="border text-neutral-500 font-semibold">المطلوبين</th>
+              <th class="border text-neutral-500 font-semibold">الفرق</th>
+            </tr>
+            <tr>
+              <td class="border" x-text="results.members"></td>
+              <td class="border" x-text="results.requiredMembers"></td>
+              <td
+                class="border font-bold"
+                :class="results.membersDifference >= 0 ? 'bg-green-300' : 'bg-red-300'"
+                x-text="results.membersDifference"
+              ></td>
+            </tr>
+          </table>
+          <table class="table-auto w-full text-center">
+            <tr>
+              <th colspan="3" class="border text-neutral-500 font-semibold">الملاك</th>
+            </tr>
+            <tr>
+              <th class="border text-neutral-500 font-semibold">المحتسب</th>
+              <th class="border text-neutral-500 font-semibold">المطلوب</th>
+              <th class="border text-neutral-500 font-semibold">الفرق</th>
+            </tr>
+            <tr>
+              <td class="border" x-text="results.staff"></td>
+              <td class="border" x-text="results.requiredStaff"></td>
+              <td
+                class="border font-bold"
+                :class="results.staffDifference >= 0 ? 'bg-green-300' : 'bg-red-300'"
+                x-text="results.staffDifference"
+              ></td>
+            </tr>
+          </table>
+          <table class="table-auto w-full text-center">
+            <tr>
+              <th colspan="3" class="border text-neutral-500 font-semibold">الطلاب</th>
+            </tr>
+            <tr>
+              <th class="border text-neutral-500 font-semibold">الفعلي</th>
+              <th class="border text-neutral-500 font-semibold">المسموح</th>
+              <th class="border text-neutral-500 font-semibold">الفرق</th>
+            </tr>
+            <tr>
+              <td class="border" x-text="results.students"></td>
+              <td class="border" x-text="results.allowedStudents"></td>
+              <td
+                class="border font-bold"
+                :class="results.capacityDifference >= 0 ? 'bg-green-300' : 'bg-red-300'"
+                x-text="results.capacityDifference"
+              ></td>
+            </tr>
+          </table>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
