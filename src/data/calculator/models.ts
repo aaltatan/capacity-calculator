@@ -2,11 +2,6 @@ import type { Component, Magic } from "../types";
 
 export type RoundMethod = "floor" | "ceil" | "round";
 
-export interface Rounder {
-  method: RoundMethod;
-  toNearest: number;
-}
-
 interface FulltimeSpecialtyIn {
   staff: number;
   foreign: number;
@@ -25,11 +20,11 @@ interface FulltimeIn {
 interface MastersIn {
   count: number;
   percentage: number;
-  rounding: Rounder;
+  roundingMethod: RoundMethod;
 }
 
 export interface CapacityIn extends Component, Magic {
-  roundingMethods: RoundMethod[];
+  roundingMethods: Array<[RoundMethod, string]>;
   students: number;
   teacherToStudentRatio: number;
   staffPercentage: number;
@@ -38,8 +33,8 @@ export interface CapacityIn extends Component, Magic {
   parttimeIn: ParttimeIn;
   mastersIn: MastersIn;
 
-  staffRounding: Rounder;
-  membersRounding: Rounder;
+  staffRoundingMethod: RoundMethod;
+  membersRoundingMethod: RoundMethod;
 
   fulltime: Fulltime;
   parttime: Parttime;
@@ -94,6 +89,7 @@ export interface Results {
   members: number;
   membersRequired: number;
   membersDifference: number;
+  membersTotalInputted: number;
   membersTotalInputtedWithoutMasters: number;
 
   students: number;

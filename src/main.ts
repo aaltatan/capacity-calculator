@@ -1,5 +1,5 @@
 import Alpine, { type Alpine as AlpineType } from "alpinejs";
-import { calculator } from "./data/calculator/calculator";
+import calculator from "./data/calculator";
 import "./style.css";
 
 declare global {

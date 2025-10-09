@@ -10,10 +10,13 @@ import type {
 } from "./models";
 import { round } from "./services";
 
-
-export function calculator(): CapacityIn {
+export default function calculator(): CapacityIn {
   return {
-    roundingMethods: ["round", "floor", "ceil"],
+    roundingMethods: [
+      ["floor", "أدنى"],
+      ["ceil", "أعلى"],
+      ["round", "تقريب رياضي"],
+    ],
     students: 0,
     teacherToStudentRatio: 40,
     staffPercentage: 0.5,
@@ -34,19 +37,10 @@ export function calculator(): CapacityIn {
     mastersIn: {
       count: 0,
       percentage: 0.5,
-      rounding: {
-        method: "floor",
-        toNearest: 1,
-      },
+      roundingMethod: "floor",
     },
-    membersRounding: {
-      method: "ceil",
-      toNearest: 1,
-    },
-    staffRounding: {
-      method: "ceil",
-      toNearest: 1,
-    },
+    membersRoundingMethod: "ceil",
+    staffRoundingMethod: "ceil",
     get fulltime(): Fulltime {
       let staff: FulltimeStaff = {
         specialists: this.fulltimeIn.specialists.staff,
@@ -120,11 +114,7 @@ export function calculator(): CapacityIn {
           } else {
             total = masters.count;
           }
-          return round(
-            total * masters.percentage,
-            masters.rounding.toNearest,
-            masters.rounding.method
-          );
+          return round(total * masters.percentage, masters.roundingMethod);
         },
         get inputted(): number {
           return masters.count;
@@ -145,11 +135,15 @@ export function calculator(): CapacityIn {
       let data = this;
       return {
         counts: this.counts,
-        get membersTotalInputtedWithoutMasters(): number {
+        get membersTotalInputted(): number {
           return (
             this.counts.fulltime.totalInputted +
-            this.counts.parttime.totalInputted
+            this.counts.parttime.totalInputted +
+            +this.counts.masters.inputted
           );
+        },
+        get membersTotalInputtedWithoutMasters(): number {
+          return this.counts.fulltime.totalInputted + this.counts.parttime.totalInputted;
         },
         get members(): number {
           return (
@@ -157,11 +151,7 @@ export function calculator(): CapacityIn {
           );
         },
         get membersRequired(): number {
-          return round(
-            data.students / data.teacherToStudentRatio,
-            data.membersRounding.toNearest,
-            data.membersRounding.method
-          );
+          return round(data.students / data.teacherToStudentRatio, data.membersRoundingMethod);
         },
         get membersDifference(): number {
           return this.members - this.membersRequired;
@@ -177,11 +167,7 @@ export function calculator(): CapacityIn {
         },
         get staffRequired(): number {
           let total = this.counts.fulltime.totalInputted + this.counts.parttime.totalInputted;
-          return round(
-            total * data.staffPercentage,
-            data.staffRounding.toNearest,
-            data.staffRounding.method
-          );
+          return round(total * data.staffPercentage, data.staffRoundingMethod);
         },
         get staff(): number {
           return this.counts.fulltime.totalStaff;
